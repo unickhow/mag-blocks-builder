@@ -1,0 +1,21 @@
+{
+  "name": "mangotile-physics",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "three": "0.187.0"
+  },
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test"
+  },
+  "exports": {
+    ".": "./scripts/simulation.js",
+    "./castle": "./scripts/castle.js"
+  },
+  "files": [
+    "scripts/simulation.js",
+    "scripts/castle.js"
+  ]
+}
