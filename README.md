@@ -4,6 +4,26 @@ English · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
 Build magnetic tile scenes and measure what happens when you remove a support. The same headless Rapier engine powers the **mangotile-physics** [Agent Skill](https://agentskills.io/specification), JSON command line and JavaScript library. It runs without a browser or an AI account.
 
+## Install with Claude Code
+
+Use the [plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) for Claude Code. For a local checkout, replace `OWNER/mag-blocks-builder` with the absolute path to this repository. After publishing on GitHub, substitute the actual account or organization for `OWNER`. Run these commands inside Claude Code.
+
+```text
+/plugin marketplace add OWNER/mag-blocks-builder
+/plugin install mag-blocks-builder@mag-blocks-builder
+/reload-plugins
+```
+
+Try the plugin skill in the same session.
+
+```text
+/mag-blocks-builder:mangotile-physics Simulate the castle for two seconds. Report sleeping tiles and roof heights.
+```
+
+Recent Claude Code versions also support `/plugin install mag-blocks-builder --marketplace OWNER/mag-blocks-builder` as a shortcut for adding and installing. To update, run `/plugin marketplace update mag-blocks-builder`, then `/plugin update mag-blocks-builder@mag-blocks-builder` and reload plugins.
+
+Use Node.js 22 and pnpm 10. On first use the skill may request permission to install the pinned dependencies. The plugin runs no install hooks. Its manifest uses the repository root so all clients load the same `skills/mangotile-physics` source. Choose either the plugin or the standalone Claude Code skill below to avoid duplicate discovery.
+
 ## Try it from the repository
 
 Use Node.js 22 and pnpm 10. From the repository root run the following commands.
@@ -17,7 +37,7 @@ echo '{"example":"castle","seconds":2}' | node scripts/run.js
 
 The sample contains 35 tiles. Check the final roof heights as well as the sleeping count. A collapsed castle can come to rest. See the [scene format and support removal example](skills/mangotile-physics/SKILL.md).
 
-## Install in another project
+## Install as a standalone Agent Skill
 
 Choose a project directory for each client. The ZIP contains one portable skill. Only Codex uses the optional UI settings in `agents/openai.yaml`.
 
@@ -55,7 +75,7 @@ For another Agent Skills client, copy the complete skill directory into its disc
 
 ## Package and integrate
 
-From the repository root, run `python3 package-skill.py` to rebuild the ZIP and SHA-256 file. Check licensing and update the version before publishing. The dependency lockfile pins Three.js and Rapier. The ZIP excludes installed dependencies.
+From the repository root, run `python3 package-skill.py` to rebuild the ZIP and SHA-256 file. Before publishing, check licensing, bump the version in both `.claude-plugin/plugin.json` and `skills/mangotile-physics/package.json`, and run `claude plugin validate . --strict`. The dependency lockfile pins Three.js and Rapier. The ZIP excludes installed dependencies.
 
 For a web application in a sibling checkout, run the following from the web project. Adjust the version when upgrading and commit the archive and lockfile together.
 

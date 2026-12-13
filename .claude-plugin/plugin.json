@@ -1,0 +1,6 @@
+{
+  "name": "mag-blocks-builder",
+  "version": "0.1.0",
+  "author": { "name": "Mag Blocks Builder contributors" },
+  "description": "Build and simulate magnetic tile structures with MangoTile Physics. Compare stability before and after removing supports."
+}

@@ -4,7 +4,27 @@
 
 這裡維護 MangoTile 的物理核心、城堡範例、命令列模擬器和 Agent Skill。技能名稱沿用 `mangotile-physics`。
 
-## 安裝 MangoTile Physics Agent Skill
+## 透過 Claude Code 市集安裝
+
+在 Claude Code 內執行下列指令。本機試用時，將 `OWNER/mag-blocks-builder` 換成這個倉庫的絕對路徑。發布到 GitHub 後，將 OWNER 換成實際帳號或組織名稱。
+
+```text
+/plugin marketplace add OWNER/mag-blocks-builder
+/plugin install mag-blocks-builder@mag-blocks-builder
+/reload-plugins
+```
+
+安裝後可直接試用。
+
+```text
+/mag-blocks-builder:mangotile-physics 模擬城堡兩秒，回報休眠片數與屋頂高度。
+```
+
+新版 Claude Code 也可用 `/plugin install mag-blocks-builder --marketplace OWNER/mag-blocks-builder` 一次加入並安裝。更新時依序執行 `/plugin marketplace update mag-blocks-builder`、`/plugin update mag-blocks-builder@mag-blocks-builder` 和 `/reload-plugins`。
+
+請準備 Node.js 22 與 pnpm 10。首次執行時可能需要允許安裝鎖定版本的依賴。外掛沒有自動安裝腳本。Claude Code 請在市集外掛與下方獨立技能中擇一，避免載入兩份。
+
+## 安裝獨立 Agent Skill
 
 這個技能可讓支援 Agent Skills 的工具在沒有瀏覽器的環境模擬磁力片、量測位移、檢查休眠與拆除支撐的結果。獨立使用只需要 Node.js 22、pnpm 10 及技能內的兩個依賴。這是非官方 MNTL 近似模型。
 

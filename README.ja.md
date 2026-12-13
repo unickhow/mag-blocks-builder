@@ -4,7 +4,27 @@
 
 磁石式ブロックの組み立てや支えを外した後の変化を Rapier 3D で計算します。Node.js 22 と pnpm 10 を用意してください。ブラウザーや AI アカウントがなくても実行できます。
 
-## プロジェクトに導入する
+## Claude Code のマーケットプレイスから導入する
+
+Claude Code で次のコマンドを実行します。ローカルで試す場合は `OWNER/mag-blocks-builder` をこのリポジトリの絶対パスに置き換えます。GitHub で公開後は OWNER を実際のユーザー名または組織名に置き換えてください。
+
+```text
+/plugin marketplace add OWNER/mag-blocks-builder
+/plugin install mag-blocks-builder@mag-blocks-builder
+/reload-plugins
+```
+
+導入後に以下の例を試してください。
+
+```text
+/mag-blocks-builder:mangotile-physics 城を2秒間シミュレーションし、休止したタイルの枚数と屋根の高さを報告してください。
+```
+
+最近の Claude Code では `/plugin install mag-blocks-builder --marketplace OWNER/mag-blocks-builder` で登録とインストールをまとめて実行できます。更新時は `/plugin marketplace update mag-blocks-builder`、`/plugin update mag-blocks-builder@mag-blocks-builder`、`/reload-plugins` の順に実行します。
+
+初回実行時に依存関係のインストール許可を求められる場合があります。インストールフックはありません。Claude Code ではプラグインと以下の単体スキルのどちらか一方を選んでください。
+
+## 単体の Agent Skill として導入する
 
 [ZIP](mangotile-physics.zip) をダウンロードします。Codex と Gemini CLI は `.agents/skills` を共有できます。Claude Code では `dest=.claude/skills` に変更してください。更新時は既存のディレクトリを先に退避してください。
 

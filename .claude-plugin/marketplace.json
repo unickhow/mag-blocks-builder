@@ -1,0 +1,12 @@
+{
+  "name": "mag-blocks-builder",
+  "owner": { "name": "Mag Blocks Builder contributors" },
+  "description": "Agent tools for designing and testing magnetic tile assemblies.",
+  "plugins": [
+    {
+      "name": "mag-blocks-builder",
+      "source": "./",
+      "description": "Simulate magnetic tiles, measure stacks and test support removal with Rapier 3D."
+    }
+  ]
+}
