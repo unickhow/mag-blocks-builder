@@ -1,4 +1,4 @@
 interface:
-  display_name: "MangoTile 磁力片物理"
-  short_description: "模擬磁力片組裝、堆疊與失去支撐，驗證穩定狀態並整合物理核心"
-  default_prompt: "使用 $mangotile-physics 模擬六片方片堆疊，檢查靜止後的間距，再移除底片觀察結果。"
+  display_name: "MangoTile Physics"
+  short_description: "Simulate magnetic tiles and test support removal"
+  default_prompt: "Use $mangotile-physics to stack six squares, remove the bottom tile and compare the remaining heights."
